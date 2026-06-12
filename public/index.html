@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuSign Agentic Contracts</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI-assisted agreement workflow</p>
+          <h1>DocuSign Agentic Contracts</h1>
+        </div>
+        <div class="badges">
+          <span id="aiBadge" class="pill muted">AI checking</span>
+          <span id="docusignBadge" class="pill muted">DocuSign checking</span>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">CRM trigger</p>
+              <h2>Deal input</h2>
+            </div>
+          </div>
+
+          <form id="workflowForm" class="form-grid">
+            <label>
+              <span>Deal name</span>
+              <input id="dealName" type="text" value="Acme enterprise renewal" required>
+            </label>
+            <label>
+              <span>Customer</span>
+              <input id="customerName" type="text" value="Acme Corp" required>
+            </label>
+            <div class="split">
+              <label>
+                <span>Amount</span>
+                <input id="amount" type="number" value="120000">
+              </label>
+              <label>
+                <span>Discount %</span>
+                <input id="discountPercent" type="number" value="18">
+              </label>
+            </div>
+            <div class="split">
+              <label>
+                <span>Term months</span>
+                <input id="termMonths" type="number" value="12">
+              </label>
+              <label>
+                <span>Region</span>
+                <select id="region">
+                  <option>US</option>
+                  <option>EU</option>
+                  <option>APAC</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              <span>Product</span>
+              <input id="product" type="text" value="Agreement Cloud">
+            </label>
+            <label>
+              <span>Signer name</span>
+              <input id="signerName" type="text" value="Alex Morgan" required>
+            </label>
+            <label>
+              <span>Signer email</span>
+              <input id="signerEmail" type="email" placeholder="alex@example.com" required>
+            </label>
+            <label>
+              <span>Special terms</span>
+              <textarea id="specialTerms" rows="4" placeholder="Example: Non-standard payment terms, security review, custom SLA"></textarea>
+            </label>
+            <button id="draftButton" class="primary-button" type="submit">Generate AI draft</button>
+          </form>
+        </section>
+
+        <section class="panel draft-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Agent output</p>
+              <h2>Draft and risk review</h2>
+            </div>
+            <button id="refreshButton" class="ghost-button" type="button">Refresh</button>
+          </div>
+
+          <div id="emptyDraft" class="empty-state">
+            The agent draft will appear here after a deal trigger is submitted.
+          </div>
+
+          <article id="draftCard" class="draft-card hidden">
+            <div class="draft-top">
+              <div>
+                <h3 id="draftTitle"></h3>
+                <p id="draftSummary" class="meta"></p>
+              </div>
+              <span id="riskPill" class="pill"></span>
+            </div>
+
+            <div class="section-grid">
+              <section>
+                <h4>Recommended terms</h4>
+                <ul id="termsList"></ul>
+              </section>
+              <section>
+                <h4>Risk flags</h4>
+                <ul id="riskList"></ul>
+              </section>
+              <section>
+                <h4>Missing fields</h4>
+                <ul id="missingList"></ul>
+              </section>
+              <section>
+                <h4>DocuSign plan</h4>
+                <p id="docusignPlan" class="meta"></p>
+              </section>
+            </div>
+
+            <label>
+              <span>Reviewer</span>
+              <input id="reviewerName" type="text" value="Rahul Sharma">
+            </label>
+            <label>
+              <span>Review comments</span>
+              <textarea id="reviewComments" rows="3" placeholder="Approval rationale or rejection reason"></textarea>
+            </label>
+
+            <div class="actions">
+              <button id="approveButton" class="primary-button" type="button">Approve and send</button>
+              <button id="rejectButton" class="danger-button" type="button">Reject draft</button>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel workflows-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Operations</p>
+              <h2>Workflow history</h2>
+            </div>
+          </div>
+          <div id="workflows" class="workflows"></div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "docusign-agentic-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agentic AI contract workflow POC that drafts agreement terms, requires human approval, and sends or simulates DocuSign envelopes.",
+  "scripts": {
+    "dev": "node server/local-dev.js",
+    "start": "node server/local-dev.js",
+    "check": "node --check server/local-dev.js && node --check api/agent/workflows.js && node --check api/agent/approve.js && node --check api/webhooks/docusign.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
